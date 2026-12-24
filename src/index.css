@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] { display: none !important; }
+
+/* ---------- Marquee horizontal (texto "24 DIC · FINCA LA MARIANA · ...") ---------- */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 24s linear infinite;
+}
+
+/* ---------- Franjas de caramelo animadas (pasarela) ---------- */
+.candy-cane-strip {
+  height: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #D1102C 0px,
+    #D1102C 10px,
+    #FFF3DC 10px,
+    #FFF3DC 20px
+  );
+  /* El patrón en -45deg con período 20px se repite cada 28.28px en horizontal.
+     Animar exactamente eso da un loop perfecto, sin saltos. */
+  animation: candy-cane-flow 1.1s linear infinite;
+}
+
+@keyframes candy-cane-flow {
+  from { background-position: 0 0; }
+  to   { background-position: -28.28px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .candy-cane-strip { animation: none !important; }
+}

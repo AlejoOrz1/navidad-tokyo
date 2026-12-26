@@ -1,88 +1,83 @@
-function Snowflake({ className, detailed = true }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.4"
-      aria-hidden="true"
-    >
-      {detailed ? (
-        <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1M9 4l3 3 3-3M9 20l3-3 3 3M4 9l3 3-3 3M20 9l-3 3 3 3" />
-      ) : (
-        <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
-      )}
-    </svg>
-  )
-}
+import React, { useEffect, useRef, useState } from 'react';
+
+const djs = [
+  {
+    number: '01',
+    name: 'Zeta Farina - Full Cachengue',
+    src: '/img/dj-zeta.jpg',
+  },
+  {
+    number: '02',
+    name: 'Nico Olguín B2B Diego Martínez - Full Cachengue',
+    src: '/img/dj-nico-diego.jpg',
+  },
+];
 
 export default function Lineup() {
-  return (
-    <section id="lineup" className="relative overflow-hidden bg-burgundy">
-      <Snowflake className="absolute top-6 right-5 w-16 h-16 text-white/[0.08] pointer-events-none" />
-      <Snowflake
-        className="absolute top-1/2 left-3 w-10 h-10 text-white/[0.07] pointer-events-none"
-        detailed={false}
-      />
-      <Snowflake className="absolute bottom-8 right-8 w-12 h-12 text-white/[0.07] pointer-events-none" />
+  const sectionRef = useRef(null);
+  const [active, setActive] = useState(false);
 
-      <div className="relative px-5 py-16">
-        <div className="inline-flex items-center gap-2 font-mono text-mono-md uppercase text-secondary">
-          <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-            ac_unit
-          </span>
-          <span>LINE-UP</span>
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setActive(true);
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section
+      id="lineup"
+      ref={sectionRef}
+      className={`lineup-section ${active ? 'is-visible' : ''}`}
+    >
+      <div className="lineup-header">
+        <span className="lineup-eyebrow">LINE-UP</span>
+        <h2 className="lineup-title">La noche que pasó por el escenario</h2>
+      </div>
+
+      <div className="lineup-timeline">
+        {/* Nodo de inicio con estrella */}
+        <div className="timeline-start-row">
+          <div className="start-node" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.85 9.15L22 12L14.85 14.85L12 22L9.15 14.85L2 12L9.15 9.15L12 2Z" />
+            </svg>
+          </div>
+          <span className="timeline-start-label">INICIO DEL SHOW</span>
         </div>
 
-        <h2 className="mt-2 font-display text-display-lg-mobile text-on-surface">
-          La noche que pasó por el escenario
-        </h2>
+        {/* Tarjetas de los DJs con su propio tramo de línea vertical */}
+        <div className="timeline-items">
+          {djs.map((dj, index) => (
+            <div key={dj.number} className={`timeline-item item-${index + 1}`}>
+              <div className="item-line-bg" />
+              <div className="item-line-fill" />
 
-        <div className="mt-8 flex flex-col gap-5">
-          <article className="relative min-h-[280px] overflow-hidden rounded-xl p-6 flex flex-col justify-end bg-white/[0.07] border border-secondary/25 shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
-            <span
-              className="font-display font-extrabold text-[110px] leading-none text-white/[0.12] absolute top-2 right-5 select-none pointer-events-none"
-              aria-hidden="true"
-            >
-              01
-            </span>
-
-            <span className="self-start bg-primary text-on-primary font-label text-label-sm px-3 py-1 rounded-sm uppercase">
-              FULL CACHENGUE
-            </span>
-
-            <h3 className="mt-3.5 font-display text-display-lg-mobile leading-none text-on-surface uppercase">
-              ZETA
-              <br />
-              FARINA
-            </h3>
-          </article>
-
-          <article className="relative min-h-[280px] overflow-hidden rounded-xl p-6 flex flex-col justify-end bg-white/[0.07] border border-secondary/25 shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
-            <span
-              className="font-display font-extrabold text-[110px] leading-none text-white/[0.12] absolute top-2 right-5 select-none pointer-events-none"
-              aria-hidden="true"
-            >
-              02
-            </span>
-
-            <span className="self-start bg-primary text-on-primary font-label text-label-sm px-3 py-1 rounded-sm uppercase">
-              FULL CACHENGUE
-            </span>
-
-            <h3 className="mt-3.5 font-display text-headline-lg-mobile leading-none text-on-surface uppercase">
-              NICO OLGUÍN
-              <br />
-              <span className="text-[18px] tracking-widest text-secondary inline-block my-1">
-                B2B
-              </span>
-              <br />
-              DIEGO MARTÍNEZ
-            </h3>
-          </article>
+              <div className="timeline-dot" />
+              <div className="timeline-connector" />
+              <article className={`dj-card dj-card-${index + 1}`}>
+                <span className="dj-badge">{dj.number}</span>
+                <img
+                  src={dj.src}
+                  alt={dj.name}
+                  className="dj-card-img"
+                  loading="lazy"
+                />
+              </article>
+            </div>
+          ))}
         </div>
       </div>
     </section>
-  )
+  );
 }

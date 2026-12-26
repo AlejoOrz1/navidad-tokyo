@@ -1,24 +1,34 @@
-const sponsors = ['ABSOLUT', 'CORONA', 'JÄGERMEISTER', 'SKYY']
+import React from 'react';
+
+const sponsors = [
+  { name: 'Absolut', src: '/img/absolut.png' },
+  { name: 'Corona', src: '/img/corona.png' },
+  { name: 'Jägermeister', src: '/img/jager.png' },
+  { name: 'Skyy', src: '/img/skyy.png' },
+];
 
 export default function Sponsors() {
   return (
-    <section className="bg-surface-container-low border-y border-white/[0.08]">
-      <div className="px-5 py-9 flex flex-col items-center gap-4 text-center">
-        <span className="font-mono text-label-sm uppercase text-on-surface-variant">
-          CON EL ACOMPAÑAMIENTO DE
-        </span>
+    <section className="sponsors-section">
+      <p className="sponsors-title">CON EL ACOMPAÑAMIENTO DE</p>
 
-        <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
+      <div className="marquee-container">
+        <div className="marquee-track">
+          {/* Grupo 1 */}
           {sponsors.map((sponsor) => (
-            <span
-              key={sponsor}
-              className="font-headline text-[18px] font-extrabold tracking-widest text-white/90"
-            >
-              {sponsor}
-            </span>
+            <div key={sponsor.name} className="sponsor-item">
+              <img src={sponsor.src} alt={sponsor.name} className="sponsor-logo" />
+            </div>
+          ))}
+
+          {/* Grupo 2 (duplicado para loop infinito sin cortes) */}
+          {sponsors.map((sponsor) => (
+            <div key={`${sponsor.name}-dup`} className="sponsor-item" aria-hidden="true">
+              <img src={sponsor.src} alt={sponsor.name} className="sponsor-logo" />
+            </div>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }
